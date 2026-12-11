@@ -1,0 +1,201 @@
+:root {
+  color-scheme: dark;
+  --ink: #2a2118;
+  --muted: #6d5644;
+  --parchment: #fff6e8;
+  --line: rgba(42, 33, 24, 0.12);
+  font-family: Nunito, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #102418;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  top: 0.8rem;
+  left: 0.9rem;
+  z-index: 2;
+  color: #fff8ee;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+#hud strong {
+  display: block;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 680;
+}
+
+#hud span {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+#ui, #dialogue {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+#ui {
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+#dialogue {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+}
+
+#dialogue[hidden], #hud[hidden], #ui[hidden], #hint[hidden] { display: none; }
+
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  background: #081014;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(8, 16, 20, 0.55);
+  color: #fff8ee;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.card, .panel {
+  pointer-events: auto;
+  width: min(42rem, 100%);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 28%),
+    var(--parchment);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  border-top: 7px solid #6d4db8;
+}
+
+.card { padding: 1.5rem 1.4rem 1.2rem; max-height: min(92vh, 860px); overflow: auto; }
+.panel { padding: 1rem 1.1rem 0.9rem; max-height: 46vh; overflow: auto; }
+
+.eyebrow, .status {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1, h2 {
+  margin: 0 0 0.7rem;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); }
+h2 { font-size: 1.7rem; }
+
+.lede, .prose p {
+  margin: 0 0 0.75rem;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 560;
+  line-height: 1.45;
+}
+
+.grid { display: grid; gap: 0.75rem; }
+@media (min-width: 680px) {
+  .characters { grid-template-columns: 1fr 1fr; }
+  .magics { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.pick, .choice, .text-button { font: inherit; cursor: pointer; }
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.85rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--ink);
+}
+
+.pick-name { font-family: Fraunces, Georgia, serif; font-size: 1.3rem; font-weight: 680; }
+.pick-meta, .pick-blurb { color: var(--muted); font-size: 0.92rem; }
+
+.magic { border-top: 4px solid #8d6b3e; }
+.magic-light { border-top-color: #d6b13a; }
+.magic-ice { border-top-color: #6aa8d8; }
+.magic-fire { border-top-color: #e15a2a; }
+.magic-earth { border-top-color: #6a8f45; }
+.magic-water { border-top-color: #2f7ea8; }
+.magic-air { border-top-color: #8a7cc4; }
+
+.choices { display: grid; gap: 0.55rem; margin-top: 0.8rem; }
+
+.choice {
+  text-align: left;
+  padding: 0.8rem 0.95rem;
+  border: 0;
+  border-radius: 14px;
+  background: #214833;
+  color: #fff8ee;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.choice:hover, .choice:focus-visible, .pick:hover, .pick:focus-visible { filter: brightness(1.08); }
+.pick:focus-visible, .choice:focus-visible, .text-button:focus-visible {
+  outline: 3px solid #2a2118;
+  outline-offset: 2px;
+}
+
+.text-button {
+  margin-top: 0.85rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
