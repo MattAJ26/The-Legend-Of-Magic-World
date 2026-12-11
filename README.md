@@ -2,6 +2,12 @@
 
 A choose-your-path fantasy game: pick a hero, pick a magic, and walk a linear story through a 3D world built with Vite and Three.js.
 
+## Play online
+
+After GitHub Pages is enabled (see below):
+
+**https://mattaj26.github.io/The-Legend-Of-Magic-World/**
+
 ## Play locally
 
 ```bash
@@ -19,6 +25,13 @@ npm run preview
 ```
 
 Production output goes to `dist/`.
+
+## Publish on GitHub Pages
+
+1. Push this repo to GitHub (`origin` → `MattAJ26/The-Legend-Of-Magic-World`).
+2. On GitHub: **Settings → Pages → Build and deployment → Source** → **GitHub Actions**.
+3. Push to `master` (or run the **Deploy to GitHub Pages** workflow manually). The workflow in `.github/workflows/pages.yml` builds `dist/` and deploys it.
+4. Open the site URL under **Settings → Pages** (same as [Play online](#play-online) above).
 
 ## Project layout
 
