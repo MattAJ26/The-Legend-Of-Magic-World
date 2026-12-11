@@ -2,12 +2,6 @@
 
 A choose-your-path fantasy game: pick a hero, pick a magic, and walk a linear story through a 3D world built with Vite and Three.js.
 
-## Play online
-
-After GitHub Pages is enabled (see below):
-
-**https://mattaj26.github.io/The-Legend-Of-Magic-World/**
-
 ## Play locally
 
 ```bash
@@ -17,21 +11,41 @@ npm run dev
 
 Open the URL Vite prints (usually `http://localhost:5173`). Use **W** / arrow keys to walk along the path, **A** / **D** to step aside, and number keys or clicks to choose dialogue options.
 
+## Put it online (easy options)
+
+Static files live in `dist/` after `npm run build`. You do **not** need GitHub Actions for any of these.
+
+### Vercel (simplest if the repo is on GitHub)
+
+1. Sign in at [vercel.com](https://vercel.com) with GitHub.
+2. **Add New → Project** → import **The-Legend-Of-Magic-World**.
+3. Leave defaults (Vite: build `npm run build`, output `dist`) → **Deploy**.
+
+You get a public URL like `the-legend-of-magic-world.vercel.app`. Every push to GitHub can auto-redeploy.
+
+### Netlify Drop (no config, ~1 minute)
+
+```bash
+npm install
+npm run build
+```
+
+Drag the **`dist`** folder onto [app.netlify.com/drop](https://app.netlify.com/drop). Copy the random URL Netlify gives you.
+
+### Netlify + GitHub (like Vercel)
+
+Import the repo at [netlify.com](https://www.netlify.com): build command `npm run build`, publish directory `dist`.
+
+---
+
+**GitHub Pages** is possible but fussier (repo subpath, `gh-pages` branch or Actions). For a small game, Vercel or Netlify is usually less work.
+
 ## Build
 
 ```bash
 npm run build
 npm run preview
 ```
-
-Production output goes to `dist/`.
-
-## Publish on GitHub Pages
-
-1. Push this repo to GitHub (`origin` → `MattAJ26/The-Legend-Of-Magic-World`).
-2. On GitHub: **Settings → Pages → Build and deployment → Source** → **GitHub Actions**.
-3. Push to `master` (or run the **Deploy to GitHub Pages** workflow manually). The workflow in `.github/workflows/pages.yml` builds `dist/` and deploys it.
-4. Open the site URL under **Settings → Pages** (same as [Play online](#play-online) above).
 
 ## Project layout
 
