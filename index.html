@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Legend of Magic World</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,14 @@
   <div id="fade"></div>
   <div id="hud" hidden></div>
   <p id="hint" hidden>Hold W to walk. A and D step aside.</p>
+  <div id="pad" hidden>
+    <button type="button" data-key="ArrowLeft" aria-label="Step left">◀</button>
+    <div class="pad-col">
+      <button type="button" data-key="ArrowUp" aria-label="Walk forward">▲</button>
+      <button type="button" data-key="ArrowDown" aria-label="Walk back">▼</button>
+    </div>
+    <button type="button" data-key="ArrowRight" aria-label="Step right">▶</button>
+  </div>
   <div id="ui"></div>
   <div id="dialogue" hidden></div>
   <script type="module" src="/src/main.js"></script>

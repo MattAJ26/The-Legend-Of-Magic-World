@@ -6,6 +6,7 @@ const ui = document.querySelector("#ui");
 const hud = document.querySelector("#hud");
 const dialogue = document.querySelector("#dialogue");
 const hint = document.querySelector("#hint");
+const pad = document.querySelector("#pad");
 const fadeEl = document.querySelector("#fade");
 const world = createWorld(canvas);
 
@@ -45,8 +46,19 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
+const touchPlay = window.matchMedia("(pointer: coarse), (max-width: 820px)");
+
 function resize() {
-  world.resize(window.innerWidth, window.innerHeight);
+  const view = window.visualViewport;
+  world.resize(view ? view.width : window.innerWidth, view ? view.height : window.innerHeight);
+}
+
+function syncControls() {
+  const showPad = mode === "walk" && !autoWalk && touchPlay.matches;
+  pad.hidden = !showPad;
+  if (mode !== "walk" || autoWalk) return;
+  hint.hidden = showPad;
+  hint.textContent = "Hold W to walk. A and D step aside.";
 }
 
 function showMenu(which) {
@@ -55,6 +67,7 @@ function showMenu(which) {
   dialogue.replaceChildren();
   hud.hidden = true;
   hint.hidden = true;
+  syncControls();
   ui.hidden = false;
   ui.replaceChildren();
   if (which === "title") renderTitle();
@@ -174,6 +187,7 @@ function goTo(sceneId) {
     mode = "fade";
     hint.hidden = true;
     autoWalk = false;
+    syncControls();
     const sky = maps[node.map].sky.toString(16).padStart(6, "0");
     fadeEl.style.background = "#" + sky;
     return;
@@ -192,6 +206,7 @@ function goTo(sceneId) {
   hero.yaw = Math.atan2(dx, dz);
   mode = "walk";
   hint.hidden = false;
+  syncControls();
 }
 
 function arrive() {
@@ -200,6 +215,7 @@ function arrive() {
   play.scene = pendingScene;
   mode = "talk";
   hint.hidden = true;
+  syncControls();
   showDialogue();
   updateHud();
 }
@@ -231,7 +247,7 @@ function showDialogue() {
   panel.append(choices);
   dialogue.append(panel);
   const first = panel.querySelector("button");
-  if (first) first.focus({ preventScroll: true });
+  if (first && !touchPlay.matches) first.focus({ preventScroll: true });
 }
 
 function choose(choice) {
@@ -306,6 +322,7 @@ function updateFade(dt) {
       autoWalk = true;
       mode = "walk";
       hint.hidden = true;
+      syncControls();
     }
   }
   const eased = fade * fade * (3 - 2 * fade);
@@ -362,6 +379,34 @@ function frame(time) {
 }
 
 window.addEventListener("resize", resize);
+if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
+touchPlay.addEventListener("change", syncControls);
+
+pad.querySelectorAll("button").forEach((button) => {
+  const code = button.dataset.key;
+  const held = new Set();
+  const press = (event) => {
+    event.preventDefault();
+    held.add(event.pointerId);
+    keys[code] = true;
+    try { button.setPointerCapture(event.pointerId); } catch (error) { /* pointer already gone */ }
+  };
+  const release = (event) => {
+    if (!held.has(event.pointerId)) return;
+    held.delete(event.pointerId);
+    if (held.size === 0) keys[code] = false;
+  };
+  button.addEventListener("pointerdown", press);
+  button.addEventListener("pointerup", release);
+  button.addEventListener("pointercancel", release);
+  button.addEventListener("contextmenu", (event) => event.preventDefault());
+});
+
+window.addEventListener("blur", () => {
+  Object.keys(keys).forEach((code) => {
+    keys[code] = false;
+  });
+});
 window.addEventListener("keydown", (event) => {
   keys[event.code] = true;
   if (mode === "walk" && event.code.startsWith("Arrow")) event.preventDefault();
@@ -375,6 +420,7 @@ window.addEventListener("keyup", (event) => {
   keys[event.code] = false;
 });
 
+syncControls();
 resize();
 world.load("forest");
 showMenu("title");
